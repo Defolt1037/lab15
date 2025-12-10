@@ -1,0 +1,48 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 3</title>
+</head>
+<body>
+<script>
+    "use strict";
+
+    document.write("<h2>Програма шифрування (зсув літер)</h2>");
+
+    let text = prompt("Введіть текст для шифрування (українською):", "");
+
+    document.write("<p><b>Вихідний текст:</b><br>");
+    document.write(text + "</p>");
+
+    let lowerAlphabet = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя';
+    let upperAlphabet = 'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ';
+
+    let encrypted = '';
+
+    for (let i = 0; i < text.length; i++) {
+        let char = text[i];
+        let index = -1;
+
+        index = lowerAlphabet.indexOf(char);
+        if (index !== -1) {
+            let newIndex = (index + 1) % lowerAlphabet.length;
+            encrypted += lowerAlphabet[newIndex];
+            continue;
+        }
+
+        index = upperAlphabet.indexOf(char);
+        if (index !== -1) {
+            let newIndex = (index + 1) % upperAlphabet.length;
+            encrypted += upperAlphabet[newIndex];
+            continue;
+        }
+
+        encrypted += char;
+    }
+
+    document.write("<p><b>Зашифрований текст:</b><br>");
+    document.write(encrypted + "</p>");
+</script>
+</body>
+</html>

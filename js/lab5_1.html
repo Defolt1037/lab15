@@ -1,0 +1,55 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 1</title>
+</head>
+<body>
+<script>
+    "use strict";
+
+    document.write("<h2>Обробка рядка: видалення 'PQ' та підрахунок символів</h2>");
+
+    let str = prompt("Введіть рядок:", "Hello,,, PQ world PQ..");
+
+    document.write("<p><b>Вихідний рядок:</b><br>");
+    document.write(str + "</p>");
+
+    let pqCount = 0;
+    let newStr = str;
+    while (newStr.indexOf('PQ') !== -1) {
+        pqCount++;
+        newStr = newStr.replace('PQ', '');
+    }
+
+    document.write("<p><b>Кількість знайдених пар 'PQ':</b> " + pqCount + "</p>");
+
+    document.write("<p><b>Рядок після видалення 'PQ':</b><br>");
+    document.write(newStr + "</p>");
+
+    let dotCount = 0;
+    let commaCount = 0;
+
+    for (let i = 0; i < newStr.length; i++) {
+        if (newStr[i] === '.') {
+            dotCount++;
+        } else if (newStr[i] === ',') {
+            commaCount++;
+        }
+    }
+
+    let totalCount = dotCount + commaCount;
+
+    document.write("<p><b>Статистика символів:</b></p>");
+    document.write("<ul>");
+    document.write("<li>Кількість крапок ('.'): <b>" + dotCount + "</b></li>");
+    document.write("<li>Кількість ком (','): <b>" + commaCount + "</b></li>");
+    document.write("<li>Загальна кількість ('.' та ','): <b>" + totalCount + "</b></li>");
+    document.write("</ul>");
+
+    document.write("<p><b>Довжина вихідного рядка:</b> " + str.length + " символів</p>");
+    document.write("<p><b>Довжина нового рядка:</b> " + newStr.length + " символів</p>");
+    document.write("<p><b>Видалено символів:</b> " + (str.length - newStr.length) + "</p>");
+</script>
+</body>
+</html>

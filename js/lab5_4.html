@@ -1,0 +1,58 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 4</title>
+</head>
+<body>
+<script>
+    "use strict";
+
+    document.write("<h2>Програма шифрування (перемішування літер)</h2>");
+
+    let text = prompt("Введіть текст для шифрування:", "Привіт світ як справи");
+
+    document.write("<p><b>Вихідний текст:</b><br>");
+    document.write(text + "</p>");
+
+    function shuffleWord(word) {
+        if (word.length <= 3) {
+            return word;
+        }
+
+        let first = word[0];
+        let last = word[word.length - 1];
+        let middle = word.slice(1, word.length - 1);
+
+        let middleArray = middle.split('');
+
+        for (let i = middleArray.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            let temp = middleArray[i];
+            middleArray[i] = middleArray[j];
+            middleArray[j] = temp;
+        }
+
+        return first + middleArray.join('') + last;
+    }
+
+    let words = text.split(' ');
+    let encryptedWords = [];
+
+    document.write("<h3>Процес шифрування по словах:</h3>");
+
+    for (let i = 0; i < words.length; i++) {
+        let original = words[i];
+        let encrypted = shuffleWord(original);
+        encryptedWords.push(encrypted);
+
+        document.write("<p>" + original + " -> <b>" + encrypted + "</b></p>");
+    }
+
+    let encryptedText = encryptedWords.join(' ');
+
+    document.write("<p><b>Зашифрований текст:</b><br>");
+    document.write("<span style='font-size:18px; color:green'>" + encryptedText + "</span></p>");
+</script>
+</body>
+</html>

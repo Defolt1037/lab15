@@ -1,0 +1,57 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 2</title>
+</head>
+<body>
+<script>
+    "use strict";
+
+    document.write("<h2>Обробка слів: підрахунок та модифікація</h2>");
+
+    let str = prompt("Введіть рядок:", "");
+
+    document.write("<p><b>Вихідний рядок:</b><br>");
+    document.write(str + "</p>");
+
+    let words = str.split(' ');
+
+    document.write("<p><b>Слова в рядку:</b><br>");
+    document.write(words.join(', ') + "</p>");
+    document.write("<p><b>Загальна кількість слів:</b> " + words.length + "</p>");
+
+    let countA = 0;
+    for (let i = 0; i < words.length; i++) {
+        if (words[i].length > 0 && (words[i][0] === 'A' || words[i][0] === 'a')) {
+            countA++;
+        }
+    }
+
+    document.write("<p><b>Кількість слів, що починаються з літери 'A':</b> " + countA + "</p>");
+
+    if (words.length >= 2) {
+        let penultimateIndex = words.length - 2;
+        let penultimateWord = words[penultimateIndex];
+
+        document.write("<p><b>Передостаннє слово:</b> '" + penultimateWord + "'</p>");
+
+        let modifiedWord = '';
+        for (let i = 0; i < penultimateWord.length; i++) {
+            modifiedWord += penultimateWord[i] + '*';
+        }
+
+        document.write("<p><b>Передостаннє слово з '*':</b> '" + modifiedWord + "'</p>");
+
+        words[penultimateIndex] = modifiedWord;
+
+        let newStr = words.join(' ');
+
+        document.write("<p><b>Новий рядок:</b><br>");
+        document.write(newStr + "</p>");
+    } else {
+        document.write("<p style='color:red'><b>Недостатньо слів у рядку для обробки!</b></p>");
+    }
+</script>
+</body>
+</html>
